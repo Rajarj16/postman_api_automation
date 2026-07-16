@@ -1,0 +1,15 @@
+# Node dependencies
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Test Reports (can be ignored or kept if desired)
+reports/*.html
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Postman local settings
+.postman/

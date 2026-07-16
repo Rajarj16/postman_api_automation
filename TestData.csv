@@ -1,0 +1,4 @@
+firstname,lastname,totalprice,depositpaid,checkin,checkout,additionalneeds
+John,Doe,150,true,2026-08-01,2026-08-05,Breakfast
+Jane,Smith,280,false,2026-09-10,2026-09-15,Late Checkout
+Robert,Johnson,500,true,2026-10-05,2026-10-12,Extra Pillows

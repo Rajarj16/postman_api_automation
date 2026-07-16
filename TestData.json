@@ -1,0 +1,29 @@
+[
+  {
+    "firstname": "John",
+    "lastname": "Doe",
+    "totalprice": 150,
+    "depositpaid": true,
+    "checkin": "2026-08-01",
+    "checkout": "2026-08-05",
+    "additionalneeds": "Breakfast"
+  },
+  {
+    "firstname": "Jane",
+    "lastname": "Smith",
+    "totalprice": 280,
+    "depositpaid": false,
+    "checkin": "2026-09-10",
+    "checkout": "2026-09-15",
+    "additionalneeds": "Late Checkout"
+  },
+  {
+    "firstname": "Robert",
+    "lastname": "Johnson",
+    "totalprice": 500,
+    "depositpaid": true,
+    "checkin": "2026-10-05",
+    "checkout": "2026-10-12",
+    "additionalneeds": "Extra Pillows"
+  }
+]
