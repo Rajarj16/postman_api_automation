@@ -1,0 +1,50 @@
+name: Newman API Tests
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  schedule:
+    # Runs every day at 06:00 UTC to catch upstream API drift
+    - cron: '0 6 * * *'
+  workflow_dispatch: {}
+
+jobs:
+  api-tests:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        environment: [QA]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Run Newman test suite (${{ matrix.environment }})
+        run: node newman/runner.js ${{ matrix.environment }}
+
+      - name: Run edge-case data-driven suite
+        run: newman run Collection.json -e Environment.json -d TestData_EdgeCases.json -r cli,htmlextra --reporter-htmlextra-export reports/report_edgecases.html
+        continue-on-error: true
+
+      - name: Upload HTML report artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: newman-html-report-${{ matrix.environment }}
+          path: reports/*.html
+          retention-days: 14
+
+      - name: Fail workflow if tests failed
+        if: failure()
+        run: echo "Newman test run failed — see uploaded report artifact for details." && exit 1
